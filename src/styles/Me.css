@@ -1,0 +1,148 @@
+.mePage{
+  min-height: calc(100vh - 70px);
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding: 34px 16px;
+}
+
+.meCard.glass{
+  width: min(760px, 95vw);
+  padding: 22px;
+  border-radius: 22px;
+  backdrop-filter: blur(18px);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.40);
+  position: relative;
+  overflow: hidden;
+}
+
+.meTop{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom: 6px;
+}
+
+.meThemeBtn{
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: inherit;
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.meAvatar{
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin: 6px auto 10px;
+  font-size: 42px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #00ffc8, #6a5cff);
+  color: #000;
+  box-shadow: 0 14px 30px rgba(0,255,200,0.18);
+}
+
+.meTitle{
+  text-align:center;
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.meSubtitle{
+  text-align:center;
+  opacity: .8;
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+.meMsg{
+  margin: 10px auto 0;
+  width: fit-content;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 900;
+}
+.meMsg.ok{ color: #22c55e; }
+.meMsg.err{ color: #ef4444; }
+
+.meEmpty{
+  margin-top: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.meGrid{
+  margin-top: 14px;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 720px){
+  .meGrid{ grid-template-columns: 1fr; }
+}
+
+.meField label{
+  display:block;
+  font-weight: 900;
+  margin-bottom: 6px;
+  opacity: .75;
+}
+
+.meInput{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.06);
+  color: inherit;
+  outline: none;
+  transition: .2s ease;
+}
+
+.meInput:focus{
+  border-color: rgba(0,255,200,0.55);
+  box-shadow: 0 0 0 2px rgba(0,255,200,0.14);
+}
+
+.meInput:disabled{
+  opacity: .7;
+}
+
+.meActions{
+  margin-top: 16px;
+  display:flex;
+  justify-content:center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meBtn{
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.04);
+  color: inherit;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.meBtn.primary{
+  border: none;
+  background: linear-gradient(135deg, #00ffc8, #6a5cff);
+  color: #000;
+}
+
+.meBtn.danger{
+  border-color: rgba(239,68,68,.6);
+  color: #ef4444;
+}

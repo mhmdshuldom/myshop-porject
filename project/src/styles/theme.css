@@ -1,0 +1,18 @@
+/* THEME + CRAZY BACKGROUND */
+:root{
+  --text:#101828;--bg0:#f6f7fb;--bg1:#ffffff;
+  --g1:rgba(99,102,241,.25);--g2:rgba(16,185,129,.18);--g3:rgba(236,72,153,.12);
+}
+html[data-theme="dark"]{
+  --text:#e7e9ee;--bg0:#070A12;--bg1:#0B1020;
+  --g1:rgba(99,102,241,.28);--g2:rgba(16,185,129,.22);--g3:rgba(236,72,153,.16);
+}
+body{
+  margin:0;color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 10% 10%,var(--g1),transparent 55%),
+    radial-gradient(900px 600px at 90% 20%,var(--g2),transparent 55%),
+    radial-gradient(1000px 700px at 50% 90%,var(--g3),transparent 60%),
+    linear-gradient(180deg,var(--bg0),var(--bg1));
+  min-height:100vh;
+}

@@ -1,0 +1,311 @@
+/* Landing page that matches the "Cute Lamp Login" video vibe */
+
+.cutePage{
+  min-height: 100vh;
+  padding: 36px 18px 24px;
+  background: #000;
+  color: #eaeef6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap: 16px;
+}
+
+.cuteTitle{
+  margin: 8px 0 10px;
+  font-size: clamp(38px, 5vw, 64px);
+  letter-spacing: 1px;
+  color: #ffb24c;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.5), 0 0 18px rgba(255,178,76,0.25);
+}
+
+.bigFrame{
+  width: min(840px, 94vw);
+  height: min(420px, 46vh);
+  border: 2px solid rgba(255,255,255,0.22);
+  background: linear-gradient(180deg, rgba(18,25,42,0.7), rgba(10,13,18,0.9));
+  box-shadow: 0 14px 50px rgba(0,0,0,0.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lampStage{
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lampStage.pulse .lampWrap{
+  animation: lampPulse 0.55s ease-in-out;
+}
+
+.lampStage.pulse .lampGlow{
+  animation: glowPulse 0.55s ease-in-out;
+}
+
+@keyframes lampPulse{
+  0%{ transform: translateY(0) scale(1) rotate(0deg); }
+  25%{ transform: translateY(-10px) scale(1.03) rotate(-2deg); }
+  55%{ transform: translateY(0) scale(0.98) rotate(2deg); }
+  100%{ transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes glowPulse{
+  0%{ opacity: 0.85; transform: scale(1); }
+  35%{ opacity: 1; transform: scale(1.05); }
+  100%{ opacity: 0.85; transform: scale(1); }
+}
+
+.arrowBtn{
+  position:absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(10,12,18,0.6);
+  color: rgba(255,255,255,0.92);
+  font-size: 40px;
+  line-height: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  user-select: none;
+}
+.arrowBtn:hover{
+  background: rgba(20,26,40,0.75);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.55);
+}
+.arrowBtn:active{
+  transform: translateY(-50%) scale(0.96);
+}
+
+.arrowBtn:disabled{
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.arrowBtn.left{ left: 16px; }
+.arrowBtn.right{ right: 16px; }
+
+.lampWrap{
+  position: relative;
+  width: min(360px, 64vw);
+  aspect-ratio: 1 / 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor: pointer;
+  outline: none;
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+.lampWrap.disabled{
+  cursor: default;
+  pointer-events: none;
+}
+
+.lampWrap.disabled{
+  cursor: not-allowed;
+}
+@keyframes floaty{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+
+.lampGlow{
+  position:absolute;
+  width: 62%;
+  height: 62%;
+  border-radius: 22px;
+  filter: blur(16px);
+  background: radial-gradient(circle at 30% 30%, rgba(122,255,176,0.22), rgba(255,178,76,0.06) 55%, transparent 70%);
+  opacity: 0.85;
+  z-index: 0;
+}
+
+.lampSvg{
+  width: 76%;
+  height: 76%;
+  z-index: 1;
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,0.6));
+}
+
+.commentLine{
+  margin-top: 4px;
+  font-size: clamp(20px, 3vw, 34px);
+  color: #ffb24c;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.55), 0 0 14px rgba(255,178,76,0.22);
+}
+
+.codeRow{
+  width: min(840px, 94vw);
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+}
+
+@media (max-width: 700px){
+  .codeRow{ grid-template-columns: 1fr; }
+  .bigFrame{ height: 46vh; }
+}
+
+.codeCard{
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(10,10,16,0.88);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+  overflow: hidden;
+}
+
+.codeTop{
+  display:flex;
+  align-items:center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+.dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display:inline-block;
+  opacity: 0.85;
+}
+.dot.r{ background: #ff5f57; }
+.dot.y{ background: #ffbd2e; }
+.dot.g{ background: #28c840; }
+
+.fileTag{
+  margin-left: 6px;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.35);
+  color: rgba(255,255,255,0.8);
+}
+
+.codeText{
+  margin: 0;
+  padding: 14px 14px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.86);
+  white-space: pre-wrap;
+}
+
+.hintLine{
+  margin-top: 6px;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+}
+
+
+/* === Arrow labels under the arrows (force visible) === */
+.arrowLabelsRow{
+  display:flex !important;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:14px;
+  padding:0 10px;
+  width:100%;
+  max-width:720px;
+  margin-left:auto;
+  margin-right:auto;
+  position:relative;
+  z-index:50;
+}
+.arrowLabel{
+  display:block !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  color:#ffffff !important;
+  font-size:14px;
+  line-height:1.2;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+.leftLabel{ text-align:left; }
+.rightLabel{ text-align:right; }
+
+/* make bigFrame stack content vertically */
+.bigFrame{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+
+/* === Arrow text fixed under each arrow === */
+.arrowWrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+
+.arrowText{
+  font-size:14px;
+  color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+  white-space:nowrap;
+  user-select:none;
+}
+
+.arrowWrap.left{ align-items:flex-start; }
+.arrowWrap.right{ align-items:flex-end; }
+
+
+/* --- Simple Home layout (safe) --- */
+.home-container{
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px 90px;
+}
+.home-content{
+  text-align: center;
+  margin-bottom: 22px;
+}
+.home-arrows{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.home-arrows .arrow{
+  border: 0;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  background: rgba(255,255,255,.08);
+  color: var(--text, #fff);
+  backdrop-filter: blur(10px);
+  transition: transform .15s ease, opacity .15s ease;
+}
+.home-arrows .arrow:active{ transform: scale(.98); }
+[data-theme="light"] .home-arrows .arrow{
+  background: rgba(0,0,0,.06);
+  color: #111;
+}
+
+
+.homeThemeBtn{
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+}
